@@ -18,94 +18,96 @@ export function Hero() {
     restDelta: 0.001,
   });
 
-  // Multi-layer parallax transforms
-  const skyY = useTransform(smoothProgress, [0, 1], ["0%", "18%"]);
-  const moonY = useTransform(smoothProgress, [0, 1], ["0%", "42%"]);
-  const textY = useTransform(smoothProgress, [0, 0.7, 1], ["18%", "-18%", "-45%"]);
-  const textOpacity = useTransform(smoothProgress, [0, 0.55, 0.9], [1, 1, 0]);
-  const backMountainY = useTransform(smoothProgress, [0, 1], ["0%", "24%"]);
-  const frontMountainY = useTransform(smoothProgress, [0, 1], ["0%", "8%"]);
+  // Layer 1: Background mountain (slow parallax + subtle zoom)
+  const bgScale = useTransform(smoothProgress, [0, 1], [1, 1.14]);
+  const bgY = useTransform(smoothProgress, [0, 1], ["0%", "10%"]);
+
+  // Layer 2: Display text (hidden at top, fades in & rises on scroll)
+  const textY = useTransform(smoothProgress, [0, 0.25, 0.6, 1], ["18%", "4%", "-6%", "-28%"]);
+  const textScale = useTransform(smoothProgress, [0, 0.35, 1], [0.92, 1, 1.06]);
+  const textOpacity = useTransform(smoothProgress, [0, 0.14, 0.38, 0.78, 0.96], [0, 0, 1, 1, 0]);
+
+  // Layer 3: Foreground person (zooms in from bottom center)
+  const personScale = useTransform(smoothProgress, [0, 1], [1, 1.24]);
+  const personY = useTransform(smoothProgress, [0, 1], ["0%", "4%"]);
+
+  // Layer 4: Foreground leaves/trees frame (zooms outward & fades out quickly on scroll)
+  const leavesScale = useTransform(smoothProgress, [0, 0.45], [1, 1.65]);
+  const leavesOpacity = useTransform(smoothProgress, [0, 0.15, 0.4], [1, 0.75, 0]);
+
+  // Scroll hint fades out quickly
   const scrollHintOpacity = useTransform(smoothProgress, [0, 0.2], [1, 0]);
 
   return (
     <section
       id="home"
       ref={containerRef}
-      className="relative h-[140vh] w-full bg-[#050711]"
+      className="relative h-[160vh] w-full bg-[#050711]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center">
-        {/* Layer 1: Atmospheric Night Sky */}
+        {/* Layer 1: Background Mountain & Sky */}
         <motion.div
-          style={{ y: skyY }}
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#121b3a_0%,_#050711_72%)]"
-        />
-
-        {/* Layer 2: Moon */}
-        <motion.div
-          style={{ y: moonY }}
-          className="absolute top-[15%] right-[16%] h-24 w-24 rounded-full bg-slate-100/90 shadow-[0_0_80px_rgba(147,197,253,0.45)] opacity-85"
-        />
-
-        {/* Layer 3: Back Mountain */}
-        <motion.div
-          style={{ y: backMountainY }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10"
+          style={{ scale: bgScale, y: bgY }}
+          className="absolute inset-0 z-0 will-change-transform origin-center"
         >
-          <svg
-            viewBox="0 0 1440 360"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-auto block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0 260L160 160L340 225L560 95L780 205L1020 115L1260 195L1440 135V360H0V260Z"
-              fill="#0a1024"
-            />
-          </svg>
+          <img
+            src="/images/hero/bg-mountain.jpg"
+            alt="Mountain landscape"
+            className="h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-[#050711]/25" />
         </motion.div>
 
-        {/* Layer 4: Parallax Display Text (rises from behind front ridge) */}
+        {/* Layer 2: Parallax Display Text */}
         <motion.div
-          style={{ y: textY, opacity: textOpacity }}
-          className="relative z-20 text-center px-4 max-w-5xl mx-auto -mt-10"
+          style={{ y: textY, scale: textScale, opacity: textOpacity }}
+          className="relative z-20 text-center px-4 max-w-5xl mx-auto -mt-20 sm:-mt-28 will-change-transform select-none pointer-events-none"
         >
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.35em] text-[#3B66FF] mb-4">
-            Muhammad Alfata • M.Ed. Monash University
-          </p>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.95]">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.95] drop-shadow-[0_6px_28px_rgba(5,7,17,0.65)]">
             Welcome To My Portfolio
           </h1>
-          <p className="mt-5 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-            Digital Learning Researcher, Instructional Designer &amp; Educational Technology Developer
-          </p>
         </motion.div>
 
-        {/* Layer 5: Front Mountain Ridge */}
+        {/* Layer 3: Foreground Person */}
         <motion.div
-          style={{ y: frontMountainY }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
+          style={{ scale: personScale, y: personY }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center will-change-transform origin-bottom"
         >
-          <svg
-            viewBox="0 0 1440 280"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-auto block"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0 210L220 145L460 200L720 105L980 185L1220 130L1440 175V280H0V210Z"
-              fill="#050711"
-            />
-          </svg>
+          <img
+            src="/images/hero/fg-person.png"
+            alt="Muhammad Alfata"
+            className="h-[68vh] sm:h-[78vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+            loading="eager"
+            decoding="async"
+          />
         </motion.div>
+
+        {/* Layer 4: Foreground Leaves Frame */}
+        <motion.div
+          style={{ scale: leavesScale, opacity: leavesOpacity }}
+          className="pointer-events-none absolute inset-0 z-40 will-change-transform origin-center"
+        >
+          <img
+            src="/images/hero/fg-leaves.png"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        </motion.div>
+
+        {/* Bottom Gradient Blend into #050711 */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 z-40 bg-gradient-to-t from-[#050711] via-[#050711]/55 to-transparent" />
 
         {/* Scroll Indicator */}
-        <motion.div style={{ opacity: scrollHintOpacity }} className="absolute bottom-8 z-40">
+        <motion.div style={{ opacity: scrollHintOpacity }} className="absolute bottom-8 z-50">
           <Link
             href="#about"
             aria-label="Scroll to About section"
-            className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300 backdrop-blur-sm hover:bg-white/10 transition-colors"
+            className="flex items-center gap-2 rounded-full border border-white/20 bg-[#050711]/50 px-4 py-2 text-xs font-medium text-slate-200 backdrop-blur-md hover:bg-[#050711]/75 transition-colors"
           >
             <span>Scroll Down</span>
             <ArrowDown className="h-3.5 w-3.5 animate-bounce" />

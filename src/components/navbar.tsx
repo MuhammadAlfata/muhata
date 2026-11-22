@@ -45,11 +45,10 @@ export function Navbar() {
     <header className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className={`pointer-events-auto relative flex items-center gap-1 rounded-full px-2 py-1.5 backdrop-blur-md transition-colors duration-300 ${
-          isLightSection
+        className={`pointer-events-auto relative flex items-center gap-1 rounded-full px-2 py-1.5 backdrop-blur-md transition-colors duration-300 ${isLightSection
             ? "bg-white/80 border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] text-slate-800"
             : "bg-[#0b0f1e]/75 border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.45)] text-white"
-        }`}
+          }`}
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeId === item.id;
@@ -58,13 +57,12 @@ export function Navbar() {
               key={item.id}
               href={item.href}
               onClick={() => setActiveId(item.id)}
-              className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
-                isActive
+              className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${isActive
                   ? "text-white"
                   : isLightSection
                     ? "text-slate-600 hover:text-slate-900"
                     : "text-slate-300 hover:text-white"
-              }`}
+                }`}
             >
               {isActive && (
                 <motion.span
