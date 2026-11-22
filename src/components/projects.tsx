@@ -313,7 +313,7 @@ export function Projects() {
   const trackX = useTransform(
     smoothSlide,
     [0, 1],
-    ["0%", `-${Math.max(0, items.length - 1) * 42}%`]
+    ["0%", `-${items.length > 1 ? ((items.length - 1) / items.length) * 82 : 0}%`]
   );
 
   useMotionValueEvent(slideProgress, "change", (latest) => {
@@ -327,6 +327,10 @@ export function Projects() {
   const handleTabChange = (tab: TabKey) => {
     setActiveTab(tab);
     setActiveIndex(0);
+    if (projectsScrollRef.current) {
+      const top = projectsScrollRef.current.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   const openModal = (item: PortfolioItem) => {
@@ -375,7 +379,7 @@ export function Projects() {
       {/* Scroll-Driven Slides (Light #fafafa background for seamless transition) */}
       <div
         ref={projectsScrollRef}
-        style={{ height: `${Math.max(items.length, 2) * 65}vh` }}
+        style={{ height: `${Math.max(items.length, 2) * 85}vh` }}
         className="relative bg-[#fafafa] text-[#09090b]"
       >
         <div className="sticky top-0 min-h-screen flex flex-col justify-center py-16 overflow-hidden">
@@ -424,7 +428,7 @@ export function Projects() {
             <div className="w-full overflow-hidden py-4">
               <motion.div
                 style={{ x: trackX }}
-                className="flex gap-6 pl-4 sm:pl-12 lg:pl-24 will-change-transform"
+                className="flex w-max gap-6 pl-4 sm:pl-12 lg:pl-24 will-change-transform"
               >
                 {items.map((item) => (
                   <div

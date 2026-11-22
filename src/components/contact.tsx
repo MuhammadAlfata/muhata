@@ -132,7 +132,7 @@ export function Contact() {
                 src="/images/thankyou.png"
                 alt="Muhammad Alfata"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>

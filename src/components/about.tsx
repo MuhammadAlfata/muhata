@@ -435,7 +435,7 @@ export function About() {
         {/* Leadership & Organizational Experiences */}
         <div className="space-y-6">
           <h3 className="text-2xl font-bold text-white">Leadership &amp; Organizational Experiences</h3>
-          <div className="group relative">
+          <div className="group relative rounded-2xl border border-white/10 bg-[#070b18]/60 p-3">
             {!isRecruiter && (
               <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-[#050711]/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="rounded-full border border-white/20 bg-[#0b1022]/95 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
@@ -443,8 +443,9 @@ export function About() {
                 </span>
               </div>
             )}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-8 z-10 rounded-t-2xl bg-gradient-to-b from-[#050711]/90 to-transparent" />
             <div
-              className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 transition-all ${!isRecruiter ? "blur-[6px] select-none pointer-events-none" : ""
+              className={`max-h-[420px] overflow-y-auto pr-2 py-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 transition-all ${!isRecruiter ? "blur-[6px] select-none pointer-events-none" : ""
                 }`}
             >
               {LEADERSHIP_ITEMS.map((item) => (
@@ -467,6 +468,7 @@ export function About() {
                 </div>
               ))}
             </div>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-10 rounded-b-2xl bg-gradient-to-t from-[#050711]/95 to-transparent" />
           </div>
         </div>
 
