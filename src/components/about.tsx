@@ -2,253 +2,272 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Award, Briefcase, GraduationCap, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Award, BookOpen, Code2, FileText, FolderOpen } from "lucide-react";
 
-const EDUCATION = [
+const EDUCATION_TIMELINE = [
   {
-    institution: "Monash University (Australia)",
+    num: 1,
+    institution: "Monash University",
     period: "Feb 2023 – May 2025",
-    degree: "Master of Education in Digital Learning (Research Pathway)",
-    meta: "WAM: 77.31 • GPA: 3.188",
+    title: "Master of Education in Digital Learning (Research Pathway)",
+    location: "Melbourne, Australia",
+    tag: "WAM 77.31 • GPA 3.188",
   },
   {
-    institution: "Syiah Kuala University (Indonesia)",
+    num: 2,
+    institution: "Syiah Kuala University",
     period: "Sept 2017 – Sept 2021",
-    degree: "Bachelor in English Education Department (Cumlaude)",
-    meta: "GPA: 3.56",
+    title: "Bachelor in English Education Department",
+    location: "Banda Aceh, Indonesia",
+    tag: "Cumlaude • GPA 3.56",
   },
 ];
 
-const AWARDS = [
+const EXPERIENCE_TIMELINE = [
   {
-    title: "LPDP Scholarship Awardee (2021)",
-    detail: "Indonesia’s most prestigious government-fully funded scholarship.",
-  },
-  {
-    title: "Top 10 Selection – SYEAP PPAN (2019)",
-    detail: "Youth Exchange Program finalist.",
-  },
-];
-
-const WORK_EXPERIENCE = [
-  {
-    role: "Digital Learning Consultant (Freelance)",
-    org: "Brainy Course Indonesia",
+    num: 1,
+    institution: "Brainy Course Indonesia",
     period: "Feb 2025 – Sept 2025",
-    points: [
-      "Advised on LMS selection, course structure, and digital learning workflows for language course delivery.",
-      "Supported organization of learning materials, quizzes, and assignments within the LMS.",
-      "Guided tutors on course setup, student enrolment, and day-to-day platform use.",
-    ],
+    title: "Digital Learning Consultant",
+    location: "Remote / Indonesia",
+    tag: "Freelance",
   },
   {
-    role: "LMS Administrator & Coordinator (Part-time)",
-    org: "Language Centre Office, Syiah Kuala University",
+    num: 2,
+    institution: "Jabal Ghafur University",
+    period: "2026 Research Funding",
+    title: "Research Team Member & Multimedia Developer (ICARS)",
+    location: "Aceh, Indonesia",
+    tag: "Grant Research",
+  },
+  {
+    num: 3,
+    institution: "Almuslim University",
+    period: "Jan 2025",
+    title: "E-Module Developer & Research Team Member",
+    location: "Aceh, Indonesia",
+    tag: "Government Grant",
+  },
+  {
+    num: 4,
+    institution: "Language Centre, Syiah Kuala University",
     period: "Nov 2021 – Feb 2022",
-    points: [
-      "Administered Moodle configuration, user enrolment, system updates, and troubleshooting for lecturers and students.",
-      "Supported learning needs analysis, digital training delivery, stakeholder coordination, and programme evaluation reporting.",
-    ],
-  },
-  {
-    role: "Proofreader and Layout Editor (Part-time)",
-    org: "English Education Journal, Syiah Kuala University",
-    period: "Aug 2021 – Feb 2022",
-    points: [
-      "Proofread and edited articles before publication, prepared layouts, and maintained journal website content.",
-    ],
-  },
-  {
-    role: "Internship",
-    org: "USK Directorate of Business and Sustainable Funds",
-    period: "Aug 2021 – Nov 2021",
-    points: [
-      "Coordinated meeting and training logistics, maintained programme records, compiled evaluation reports, and supported proposal review.",
-    ],
-  },
-  {
-    role: "English Teacher",
-    org: "Junior High School 4 Banda Aceh",
-    period: "Apr 2021 – Mar 2022",
-    points: [
-      "Delivered structured English language instruction twice a week using engaging teaching methodologies.",
-    ],
-  },
-  {
-    role: "Tutor / Assistant",
-    org: "Kumon Education Banda Aceh",
-    period: "May 2019 – Oct 2019",
-    points: [
-      "Guided students through worksheets, graded assignments, tracked progress, and supported classroom management.",
-    ],
+    title: "LMS Administrator & Coordinator (Moodle)",
+    location: "Banda Aceh, Indonesia",
+    tag: "Part-time",
   },
 ];
 
-const LEADERSHIP = [
-  { role: "Member", org: "Mata Garuda Aceh (LPDP Awardees & Alumni)", period: "Feb 2023 – Present" },
-  { role: "Part-time Volunteer", org: "Overseas Election Committee (PPLN) Melbourne", period: "Feb 2024" },
-  { role: "Member", org: "Australia-Indonesia Youth Association (AIYA), Victoria", period: "Aug 2023" },
-  { role: "Part-time Volunteer", org: "Monash University Open Day", period: "Aug 2023" },
-  { role: "Chairperson", org: "University Student for Children (USC), Aceh", period: "Feb 2021 – Dec 2022" },
-  { role: "Commission A Member", org: "Student Representative Council, FKIP USK", period: "Nov 2019 – Nov 2020" },
-  { role: "Initiator", org: "Forum Menggapai Mimpi Indonesia", period: "Aug 2017 – Sept 2019" },
-  { role: "Chairperson", org: "English Student Association Election Commission, USK", period: "Apr 2018 – May 2018" },
-  { role: "Communication & Info Staff", org: "Student Executive Board, USK", period: "2018" },
+const FOLDERS = [
+  { label: "Projects", count: 4, subtitle: "Open Projects, 4 items", icon: Code2, href: "#portfolio" },
+  { label: "Publications", count: 5, subtitle: "Open Papers, 5 items", icon: BookOpen, href: "#portfolio" },
+  { label: "Awards & IP", count: 3, subtitle: "Open Awards, 3 items", icon: Award, href: "#portfolio" },
 ];
 
 export function About() {
-  const [activeTab, setActiveTab] = React.useState<"work" | "leadership">("work");
+  const timelineRef = React.useRef<HTMLDivElement>(null);
+  const { scrollYProgress: timelineProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const smoothLine = useSpring(timelineProgress, { stiffness: 120, damping: 22 });
 
   return (
-    <section id="about" className="relative overflow-hidden bg-[#040b18] py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.08),transparent_28%),radial-gradient(circle_at_left,rgba(59,130,246,0.08),transparent_25%)]" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="about"
+      className="relative overflow-hidden bg-[#050711] py-24 text-white"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 20% 20%, rgba(59,102,255,0.06) 0%, transparent 45%), repeating-radial-gradient(circle at 0 0, transparent 0, #050711 28px, rgba(255,255,255,0.025) 29px, transparent 30px)",
+      }}
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
+        {/* Centered Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="mb-14"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-blue-300">About</p>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            Background, Education &amp; Experience
-          </h2>
-          <div className="mt-6 h-1 w-24 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" />
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">About Me</h2>
         </motion.div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          {/* Left column: Photo + Awards */}
+        {/* 3-Column Intro */}
+        <div className="grid items-center gap-10 lg:grid-cols-3">
+          {/* Left */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6 mx-auto w-full max-w-sm"
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6 text-center lg:text-left"
           >
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#09111f] p-3 shadow-[0_30px_70px_rgba(0,0,0,0.35)]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.2rem] border border-white/5 bg-[#0a1324]">
-                <Image
-                  src="/images/profile-placeholder.svg"
-                  alt="Muhammad Alfata profile portrait"
-                  width={640}
-                  height={760}
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
-              <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm uppercase tracking-wider">
-                <Award className="w-4 h-4" /> Achievements &amp; Awards
-              </div>
-              {AWARDS.map((award) => (
-                <div key={award.title} className="border-t border-white/10 pt-3">
-                  <p className="text-sm font-semibold text-white">{award.title}</p>
-                  <p className="text-xs text-slate-400 mt-1">{award.detail}</p>
-                </div>
-              ))}
+            <h3 className="text-3xl sm:text-4xl font-extrabold leading-tight">
+              <span className="text-[#3B66FF] block">Hi, I&apos;m</span>
+              Muhammad Alfata
+            </h3>
+            <div>
+              <Link
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3B66FF] hover:bg-[#2f55e0] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_25px_rgba(59,102,255,0.4)] transition-all"
+              >
+                <FileText className="h-4 w-4" />
+                Request CV
+              </Link>
             </div>
           </motion.div>
 
-          {/* Right column: Summary, Education, Work & Leadership */}
-          <div className="space-y-10">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className="text-lg leading-relaxed text-slate-300 md:text-xl"
-            >
-              Digital learning researcher and instructional designer with a Master of Education from{" "}
-              <span className="text-white font-semibold">Monash University</span>. Experience spans
-              educational research, Moodle administration, interactive learning materials, and
-              AI-supported language learning platforms.
-            </motion.p>
-
-            {/* Education */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-cyan-300 text-sm font-semibold uppercase tracking-wider">
-                <GraduationCap className="w-4 h-4" /> Education
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                {EDUCATION.map((edu) => (
-                  <div
-                    key={edu.institution}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                  >
-                    <p className="text-xs font-medium text-blue-300">{edu.period}</p>
-                    <h3 className="mt-1 text-base font-bold text-white">{edu.institution}</h3>
-                    <p className="mt-1 text-sm text-slate-300">{edu.degree}</p>
-                    <p className="mt-2 text-xs font-medium text-cyan-300/90">{edu.meta}</p>
-                  </div>
-                ))}
-              </div>
+          {/* Center Cutout Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7 }}
+            className="relative mx-auto w-full max-w-[280px]"
+          >
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+              <Image
+                src="/images/profile-placeholder.svg"
+                alt="Muhammad Alfata"
+                width={560}
+                height={700}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050711] via-[#050711]/70 to-transparent" />
             </div>
+          </motion.div>
 
-            {/* Experience & Leadership Toggle */}
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("work")}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all ${
-                    activeTab === "work"
-                      ? "bg-blue-600 text-white shadow-lg shadow-blue-900/30"
-                      : "border border-white/15 bg-white/[0.03] text-slate-300 hover:bg-white/[0.08]"
-                  }`}
-                >
-                  <Briefcase className="w-4 h-4" /> Work Experience
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("leadership")}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all ${
-                    activeTab === "leadership"
-                      ? "bg-violet-600 text-white shadow-lg shadow-violet-900/30"
-                      : "border border-white/15 bg-white/[0.03] text-slate-300 hover:bg-white/[0.08]"
-                  }`}
-                >
-                  <HeartHandshake className="w-4 h-4" /> Leadership &amp; Organizations
-                </button>
-              </div>
+          {/* Right */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6 text-center lg:text-left"
+          >
+            <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+              Digital learning researcher and instructional designer with a Master of Education from Monash University. Experience spans educational research, Moodle administration, interactive learning materials, and AI-supported language learning platforms.
+            </p>
+            <div>
+              <Link
+                href="#portfolio"
+                className="inline-flex items-center gap-2 rounded-full bg-[#3B66FF] hover:bg-[#2f55e0] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_25px_rgba(59,102,255,0.4)] transition-all"
+              >
+                <Code2 className="h-4 w-4" />
+                View Projects
+              </Link>
+            </div>
+          </motion.div>
+        </div>
 
-              {activeTab === "work" ? (
-                <div className="grid gap-4 md:grid-cols-2">
-                  {WORK_EXPERIENCE.map((job) => (
-                    <div
-                      key={`${job.role}-${job.org}`}
-                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2"
-                    >
-                      <p className="text-xs text-blue-300 font-medium">{job.period}</p>
-                      <h4 className="text-base font-bold text-white">{job.role}</h4>
-                      <p className="text-xs font-medium text-slate-400">{job.org}</p>
-                      <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-300 list-disc list-inside">
-                        {job.points.map((pt) => (
-                          <li key={pt}>{pt}</li>
-                        ))}
-                      </ul>
+        {/* Education & Experience Numbered Timeline */}
+        <div ref={timelineRef} className="grid gap-12 lg:grid-cols-2">
+          {/* Education */}
+          <div className="space-y-6">
+            <h3 className="text-2xl font-bold text-white">Education</h3>
+            <div className="relative space-y-6 pl-10 before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-white/10">
+              <motion.span
+                style={{ scaleY: smoothLine }}
+                className="absolute left-[15px] top-3 bottom-3 w-px origin-top bg-gradient-to-b from-[#3B66FF] to-white/60"
+              />
+              {EDUCATION_TIMELINE.map((item) => (
+                <div key={item.institution} className="relative">
+                  <span
+                    className={`absolute -left-10 top-1 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
+                      item.num === 1
+                        ? "bg-white text-[#050711] shadow-[0_0_18px_rgba(255,255,255,0.75)]"
+                        : "bg-[#0d1326] text-slate-400 border border-white/15"
+                    }`}
+                  >
+                    {item.num}
+                  </span>
+                  <div className="rounded-2xl border border-white/10 bg-[#090d1c]/90 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="text-base font-bold text-white">{item.institution}</h4>
+                      <span className="rounded-full bg-white/10 px-3 py-0.5 text-xs font-medium text-slate-300">
+                        {item.period}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {LEADERSHIP.map((item) => (
-                    <div
-                      key={`${item.role}-${item.org}`}
-                      className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-                    >
-                      <p className="text-xs text-violet-300 font-medium">{item.period}</p>
-                      <p className="mt-1 text-sm font-semibold text-white">{item.role}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">{item.org}</p>
+                    <p className="mt-1.5 text-sm text-slate-300">{item.title}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <span>{item.location}</span>
+                      <span className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-slate-200">
+                        {item.tag}
+                      </span>
                     </div>
-                  ))}
+                  </div>
                 </div>
-              )}
+              ))}
             </div>
           </div>
+
+          {/* Experience */}
+          <div className="space-y-6">
+            <h3 className="text-2xl font-bold text-white">Experience</h3>
+            <div className="relative space-y-6 pl-10 before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-white/10">
+              <motion.span
+                style={{ scaleY: smoothLine }}
+                className="absolute left-[15px] top-3 bottom-3 w-px origin-top bg-gradient-to-b from-[#3B66FF] to-white/60"
+              />
+              {EXPERIENCE_TIMELINE.map((item) => (
+                <div key={`${item.institution}-${item.period}`} className="relative">
+                  <span
+                    className={`absolute -left-10 top-1 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
+                      item.num === 1
+                        ? "bg-white text-[#050711] shadow-[0_0_18px_rgba(255,255,255,0.75)]"
+                        : "bg-[#0d1326] text-slate-400 border border-white/15"
+                    }`}
+                  >
+                    {item.num}
+                  </span>
+                  <div className="rounded-2xl border border-white/10 bg-[#090d1c]/90 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="text-base font-bold text-white">{item.institution}</h4>
+                      <span className="rounded-full bg-white/10 px-3 py-0.5 text-xs font-medium text-slate-300">
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm text-slate-300">{item.title}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <span>{item.location}</span>
+                      <span className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-slate-200">
+                        {item.tag}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Folder Stats Row */}
+        <div className="grid gap-6 sm:grid-cols-3">
+          {FOLDERS.map((folder) => {
+            const Icon = folder.icon;
+            return (
+              <Link
+                key={folder.label}
+                href={folder.href}
+                className="group relative rounded-2xl border border-white/10 bg-[#0b1022] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#3B66FF]/60"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3B66FF]/15 text-[#3B66FF]">
+                    <FolderOpen className="h-5 w-5" />
+                  </div>
+                  <span className="text-3xl font-extrabold text-white">{folder.count}</span>
+                </div>
+                <div className="flex items-center gap-2 text-base font-bold text-white">
+                  <Icon className="h-4 w-4 text-[#3B66FF]" />
+                  {folder.label}
+                </div>
+                <p className="mt-1 text-xs text-slate-400">{folder.subtitle}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

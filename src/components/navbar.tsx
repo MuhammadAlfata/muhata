@@ -2,104 +2,98 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
-const NAV_LINKS = [
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Research", href: "#research" },
-  { name: "Services", href: "#services" },
-  { name: "Contact", href: "#contact" },
+const NAV_ITEMS = [
+  { name: "Home", href: "#home", id: "home" },
+  { name: "About", href: "#about", id: "about" },
+  { name: "Portfolio", href: "#portfolio", id: "portfolio" },
+  { name: "Contact", href: "#contact", id: "contact" },
 ];
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const { theme, setTheme } = useTheme();
+  const [activeId, setActiveId] = React.useState("home");
+  const [isLightSection, setIsLightSection] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 180;
+      const sections = NAV_ITEMS.map((item) => {
+        const el = document.getElementById(item.id);
+        return {
+          id: item.id,
+          top: el ? el.offsetTop : 0,
+          height: el ? el.offsetHeight : 0,
+        };
+      });
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        if (scrollY >= sections[i].top) {
+          setActiveId(sections[i].id);
+          setIsLightSection(sections[i].id === "contact");
+          break;
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex-shrink-0">
-            <Link href="/" className="group inline-flex items-center transition-transform duration-300 hover:scale-[1.02]">
-              <div className="flex h-10 w-12 items-center justify-center rounded-md bg-[#05112b] shadow-[0_10px_30px_rgba(6,17,43,0.35)] ring-1 ring-white/5">
-                <span className="text-xl font-black tracking-[-0.18em] text-white">
-                  M<span className="text-[#16b8ff]">A</span>
-                </span>
-              </div>
-            </Link>
-          </div>
-          
-          <nav className="hidden md:flex items-center space-x-6">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                onClick={() => {
-                  setIsOpen(false);
-                }}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="flex items-center space-x-4 pl-4 border-l border-border/50">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="h-9 w-9"
-              >
-                <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                <span className="sr-only">Toggle theme</span>
-              </Button>
-              <Link href="#projects" className="inline-flex shrink-0 items-center justify-center text-sm font-medium transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px h-10 gap-1.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full">
-                Explore Projects
-              </Link>
-            </div>
-          </nav>
-
-          <div className="flex md:hidden items-center space-x-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+    <header className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+      <nav
+        aria-label="Primary Navigation"
+        className={`pointer-events-auto relative flex items-center gap-1 rounded-full px-2 py-1.5 backdrop-blur-md transition-colors duration-300 ${
+          isLightSection
+            ? "bg-white/80 border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] text-slate-800"
+            : "bg-[#0b0f1e]/75 border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.45)] text-white"
+        }`}
+      >
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              onClick={() => setActiveId(item.id)}
+              className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
+                isActive
+                  ? "text-white"
+                  : isLightSection
+                    ? "text-slate-600 hover:text-slate-900"
+                    : "text-slate-300 hover:text-white"
+              }`}
             >
-              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
-            </Button>
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {isOpen && (
-        <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
-          <div className="px-4 pt-2 pb-6 space-y-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="pt-4 px-3 flex flex-col">
-              <Link href="#projects" onClick={() => setIsOpen(false)} className="inline-flex shrink-0 items-center justify-center text-sm font-medium transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px h-10 gap-1.5 px-4 w-full bg-blue-600 hover:bg-blue-700 text-white rounded-full">
-                Explore Projects
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+              {isActive && (
+                <motion.span
+                  layoutId="activeNavPill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#3B66FF] shadow-[0_0_20px_rgba(59,102,255,0.55)] -z-10"
+                >
+                  {/* Floating Ghost Mascot */}
+                  <motion.span
+                    animate={{ y: [0, -3, 0] }}
+                    transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+                    className="absolute -top-4 left-1/2 -translate-x-1/2 pointer-events-none"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M12 2C7.58 2 4 5.58 4 10v9.5c0 .65.74 1.02 1.26.63l2.24-1.68 2.25 1.69c.44.33 1.06.33 1.5 0L13.5 18.45l2.25 1.69c.44.33 1.06.33 1.5 0l2.24-1.68c.52.39 1.26.02 1.26-.63V10c0-4.42-3.58-8-8-8z"
+                        fill="#FFFFFF"
+                      />
+                      <circle cx="9.5" cy="10" r="1.3" fill="#0B0F1E" />
+                      <circle cx="14.5" cy="10" r="1.3" fill="#0B0F1E" />
+                    </svg>
+                  </motion.span>
+                </motion.span>
+              )}
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }
