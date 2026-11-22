@@ -7,23 +7,21 @@ import Link from "next/link";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-background">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[100px]" />
-
+    <section id="contact" className="py-24 relative bg-background border-t border-border/60">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <h2 className="text-sm font-semibold text-blue-500 tracking-wider uppercase mb-3 text-center">
+          <p className="text-xs font-semibold text-blue-700 dark:text-blue-400 tracking-[0.2em] uppercase mb-2">
             Get In Touch
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+            Let&apos;s Collaborate on Digital Learning
           </h2>
-          <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground text-center mb-6">
-            Let&apos;s Build the <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-violet-500">Future of Learning</span>
-          </h3>
           <p className="text-lg text-muted-foreground leading-relaxed text-center">
             Interested in collaborating on AI tools, instructional design projects, or IELTS learning technology? I&apos;m always open to discussing new opportunities.
           </p>

@@ -6,88 +6,71 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-background dark:bg-background">
-      {/* Background with animated mesh gradient */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/40 via-background to-background" />
-        <div className="absolute top-1/4 -right-1/4 w-[500px] h-[500px] bg-violet-600/20 rounded-full blur-[120px] mix-blend-screen mix-blend-plus-lighter opacity-50 animate-pulse" />
-        <div className="absolute top-3/4 -left-1/4 w-[400px] h-[400px] bg-blue-600/30 rounded-full blur-[100px] mix-blend-screen opacity-50 animate-pulse delay-700" />
-      </div>
-
-      <div className="container relative z-10 px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <section className="relative min-h-[88vh] flex items-center pt-24 pb-16 bg-background border-b border-border/60">
+      <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-8"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="space-y-7"
         >
           <div className="space-y-4">
-            <motion.h1 
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              Hi, I&apos;m <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-violet-600">Muhammad Alfata</span>
-            </motion.h1>
-            
-            <motion.h2 
-              className="text-xl sm:text-2xl font-semibold text-muted-foreground"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              Educational Technology Researcher & <br className="hidden lg:block"/> AI Learning Designer
-            </motion.h2>
+            <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-400">
+              <span>Banda Aceh, Indonesia</span>
+              <span className="text-border">•</span>
+              <span>M.Ed. Monash University</span>
+              <span className="text-border">•</span>
+              <span>LPDP Awardee</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.08]">
+              Muhammad Alfata
+            </h1>
+
+            <h2 className="text-xl sm:text-2xl font-medium text-muted-foreground leading-snug">
+              Digital Learning Researcher, Instructional Designer &amp; Educational Technology Developer
+            </h2>
           </div>
 
-          <motion.p
-            className="text-lg text-muted-foreground/80 leading-relaxed max-w-xl"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            Building <strong className="text-foreground font-medium">AI-powered learning experiences</strong> for language education, digital platforms, and research-driven innovation.
-          </motion.p>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            Exploring <strong className="text-foreground font-semibold">self-regulated learning, generative AI feedback, and learning analytics</strong> to build accessible digital learning platforms and interactive educational experiences.
+          </p>
 
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 pt-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-          >
-            <Link href="#projects" className="inline-flex shrink-0 items-center justify-center rounded-full text-sm font-medium transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px h-12 gap-1.5 px-8 bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-900/20">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Link
+              href="#projects"
+              className="inline-flex items-center justify-center rounded-lg text-sm font-semibold transition-colors h-11 px-6 bg-blue-700 hover:bg-blue-800 text-white"
+            >
               Explore Projects
             </Link>
-            <Link href="#research" className="inline-flex shrink-0 items-center justify-center rounded-full text-sm font-medium transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px h-12 gap-1.5 px-8 border border-border bg-background/50 backdrop-blur-sm hover:bg-muted hover:text-foreground">
-              View Research
+            <Link
+              href="#research"
+              className="inline-flex items-center justify-center rounded-lg text-sm font-semibold transition-colors h-11 px-6 border border-border bg-background hover:bg-muted text-foreground"
+            >
+              Research &amp; Publications
             </Link>
-          </motion.div>
+          </div>
         </motion.div>
 
-        <div className="relative hidden w-full md:flex items-center justify-center">
-          <motion.div
-               className="relative w-full max-w-md"
-               initial={{ opacity: 0, scale: 0.9, y: 20 }}
-               animate={{ opacity: 1, scale: 1, y: 0 }}
-               transition={{ duration: 0.9, delay: 0.2 }}
-          >
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-500/20 via-cyan-400/10 to-transparent blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-background/55 p-3 shadow-[0_35px_90px_rgba(13,25,56,0.28)] backdrop-blur-xl">
-              <div className="relative overflow-hidden rounded-[1.6rem]">
-                <Image
-                  src="/images/profile-placeholder.svg"
-                  alt="Profile portrait"
-                  width={640}
-                  height={760}
-                  priority
-                  className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-              </div>
+        <motion.div
+          className="relative hidden md:flex items-center justify-end"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+        >
+          <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-muted/30 p-2">
+            <div className="relative overflow-hidden rounded-xl aspect-[4/5] bg-muted">
+              <Image
+                src="/images/profile-placeholder.svg"
+                alt="Muhammad Alfata portrait"
+                width={640}
+                height={760}
+                priority
+                className="h-full w-full object-cover"
+              />
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

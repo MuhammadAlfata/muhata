@@ -8,8 +8,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 
 export const metadata: Metadata = {
-  title: "Muhammad Alfata | Educational Technology Researcher & AI Learning Designer",
-  description: "Personal landing page of Muhammad Alfata, Educational Technology Researcher and AI Learning Designer focusing on AI-powered language learning systems.",
+  title: "Muhammad Alfata | Digital Learning Researcher & Instructional Designer",
+  description:
+    "Portfolio of Muhammad Alfata — Digital Learning Researcher, Instructional Designer, and Educational Technology Developer (M.Ed. Monash University).",
 };
 
 export default function RootLayout({

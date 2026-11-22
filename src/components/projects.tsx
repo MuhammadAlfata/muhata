@@ -135,8 +135,9 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 export function Projects() {
   const projects: ProjectItem[] = [
     {
-      title: "IELTS Mastery Hub",
-      description: "AI-powered IELTS learning platform providing structured practice, automated feedback systems, and detailed learning analytics to boost student proficiency.",
+      title: "IELTS Mastery Hub (BETA)",
+      description:
+        "Self-initiated IELTS learning platform with administrator, tutor, and student roles, structured practice activities, AI-supported feedback workflows, role-based access, and learning analytics dashboards.",
       icon: Target,
       link: "http://ielts.muhata.my.id",
       images: [
@@ -145,48 +146,46 @@ export function Projects() {
         "/images/project-placeholder-1c.png",
       ],
       color: "from-blue-500 to-indigo-500",
-      tag: "Platform Design",
+      tag: "Nov 2025 – Present • Platform",
       delay: 0,
     },
     {
-      title: "IELTS Q Gen",
-      description: "Generative AI-powered application designed to produce timed IELTS speaking questions, simulating realistic test environments for authentic practice.",
+      title: "IELTS Speaking Q-Gen",
+      description:
+        "Specialized web-based tool automating IELTS Speaking practice question generation, randomizing topics and difficulty levels to help learners simulate real exam conditions with minimal friction.",
       icon: Mic,
       link: "qgen.muhata.my.id",
       images: [
         "/images/project-placeholder-2.png",
-       
       ],
       color: "from-violet-500 to-purple-500",
-      tag: "Web APP",
+      tag: "Aug 2025 – Present • Web App",
       delay: 0.1,
     },
     {
-      title: "Level-UP",
-      description: "A comprehensive learning analytics system that visualizes learner performance, tracking progress over time and predicting mastery levels.",
-      icon: BarChart3,
-      link: "level-up.muhata.my.id",
+      title: "Interactive Cultural AR Storytelling (ICARS)",
+      description:
+        "Multimedia & asset development for Acehnese folklore ('The Legend of Tuan Tapa') using Augmented Reality and the ADDIE model to enhance English narrative speaking skills (2026 Research Funding, Jabal Ghafur University).",
+      icon: FlaskConical,
+      link: "#research",
       images: [
         "/images/project-placeholder-3.svg",
-        "/images/project-placeholder-1.svg",
-        "/images/project-placeholder-4.svg",
       ],
       color: "from-emerald-500 to-teal-500",
-      tag: "Data Insight",
+      tag: "2026 Grant • AR & ADDIE",
       delay: 0.2,
     },
     {
-      title: "Math Master",
-      description: "Experimental projects exploring the deep integration of Large Language Models (LLMs) into educational feedback and pedagogical strategies.",
-      icon: FlaskConical,
-      link: "math.muhata.my.id",
+      title: "Interactive High School E-Module",
+      description:
+        "Instructional interactive e-module for Grade XI Narrative Texts built with Canva and Flipbook under a Government Grant at Almuslim University. Registered Intellectual Property (No. 001055745).",
+      icon: BarChart3,
+      link: "https://doi.org/10.24127/pj.v15i1.14305",
       images: [
         "/images/project-placeholder-4.svg",
-        "/images/project-placeholder-2.svg",
-        "/images/project-placeholder-3.svg",
       ],
       color: "from-amber-500 to-orange-500",
-      tag: "Experiment Lab",
+      tag: "Jan 2025 • Registered IP",
       delay: 0.3,
     },
   ];
@@ -194,35 +193,16 @@ export function Projects() {
   return (
     <section id="projects" className="py-24 relative bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-base font-bold uppercase tracking-[0.28em] text-blue-500 md:text-lg"
-          >
+        <div className="max-w-2xl mb-14">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:text-blue-400">
             Digital Portfolio
-          </motion.h2>
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-3xl md:text-5xl font-bold tracking-tight text-foreground"
-          >
-            Showcasing <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-violet-500">Innovation</span>
-          </motion.h3>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg"
-          >
-            This section highlights selected projects I have designed and developed, focusing on
-            educational technology, AI-supported learning, and interactive digital experiences.
-          </motion.p>
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+            Selected Projects &amp; Platforms
+          </h2>
+          <p className="mt-3 text-base text-muted-foreground">
+            Educational technology platforms, AI-supported speaking tools, and grant-funded learning media.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">

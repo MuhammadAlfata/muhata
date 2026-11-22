@@ -1,62 +1,104 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Award, BrainCircuit, GraduationCap, Monitor } from "lucide-react";
-import Link from "next/link";
+import { Award, Briefcase, GraduationCap, HeartHandshake } from "lucide-react";
+
+const EDUCATION = [
+  {
+    institution: "Monash University (Australia)",
+    period: "Feb 2023 – May 2025",
+    degree: "Master of Education in Digital Learning (Research Pathway)",
+    meta: "WAM: 77.31 • GPA: 3.188",
+  },
+  {
+    institution: "Syiah Kuala University (Indonesia)",
+    period: "Sept 2017 – Sept 2021",
+    degree: "Bachelor in English Education Department (Cumlaude)",
+    meta: "GPA: 3.56",
+  },
+];
+
+const AWARDS = [
+  {
+    title: "LPDP Scholarship Awardee (2021)",
+    detail: "Indonesia’s most prestigious government-fully funded scholarship.",
+  },
+  {
+    title: "Top 10 Selection – SYEAP PPAN (2019)",
+    detail: "Youth Exchange Program finalist.",
+  },
+];
+
+const WORK_EXPERIENCE = [
+  {
+    role: "Digital Learning Consultant (Freelance)",
+    org: "Brainy Course Indonesia",
+    period: "Feb 2025 – Sept 2025",
+    points: [
+      "Advised on LMS selection, course structure, and digital learning workflows for language course delivery.",
+      "Supported organization of learning materials, quizzes, and assignments within the LMS.",
+      "Guided tutors on course setup, student enrolment, and day-to-day platform use.",
+    ],
+  },
+  {
+    role: "LMS Administrator & Coordinator (Part-time)",
+    org: "Language Centre Office, Syiah Kuala University",
+    period: "Nov 2021 – Feb 2022",
+    points: [
+      "Administered Moodle configuration, user enrolment, system updates, and troubleshooting for lecturers and students.",
+      "Supported learning needs analysis, digital training delivery, stakeholder coordination, and programme evaluation reporting.",
+    ],
+  },
+  {
+    role: "Proofreader and Layout Editor (Part-time)",
+    org: "English Education Journal, Syiah Kuala University",
+    period: "Aug 2021 – Feb 2022",
+    points: [
+      "Proofread and edited articles before publication, prepared layouts, and maintained journal website content.",
+    ],
+  },
+  {
+    role: "Internship",
+    org: "USK Directorate of Business and Sustainable Funds",
+    period: "Aug 2021 – Nov 2021",
+    points: [
+      "Coordinated meeting and training logistics, maintained programme records, compiled evaluation reports, and supported proposal review.",
+    ],
+  },
+  {
+    role: "English Teacher",
+    org: "Junior High School 4 Banda Aceh",
+    period: "Apr 2021 – Mar 2022",
+    points: [
+      "Delivered structured English language instruction twice a week using engaging teaching methodologies.",
+    ],
+  },
+  {
+    role: "Tutor / Assistant",
+    org: "Kumon Education Banda Aceh",
+    period: "May 2019 – Oct 2019",
+    points: [
+      "Guided students through worksheets, graded assignments, tracked progress, and supported classroom management.",
+    ],
+  },
+];
+
+const LEADERSHIP = [
+  { role: "Member", org: "Mata Garuda Aceh (LPDP Awardees & Alumni)", period: "Feb 2023 – Present" },
+  { role: "Part-time Volunteer", org: "Overseas Election Committee (PPLN) Melbourne", period: "Feb 2024" },
+  { role: "Member", org: "Australia-Indonesia Youth Association (AIYA), Victoria", period: "Aug 2023" },
+  { role: "Part-time Volunteer", org: "Monash University Open Day", period: "Aug 2023" },
+  { role: "Chairperson", org: "University Student for Children (USC), Aceh", period: "Feb 2021 – Dec 2022" },
+  { role: "Commission A Member", org: "Student Representative Council, FKIP USK", period: "Nov 2019 – Nov 2020" },
+  { role: "Initiator", org: "Forum Menggapai Mimpi Indonesia", period: "Aug 2017 – Sept 2019" },
+  { role: "Chairperson", org: "English Student Association Election Commission, USK", period: "Apr 2018 – May 2018" },
+  { role: "Communication & Info Staff", org: "Student Executive Board, USK", period: "2018" },
+];
 
 export function About() {
-  const highlights = [
-    {
-      title: "Master of Education — Monash University",
-      icon: GraduationCap,
-    },
-    {
-      title: "LPDP Scholarship Awardee",
-      icon: Award,
-    },
-    {
-      title: "Instructional Design & LMS Specialist",
-      icon: Monitor,
-    },
-    {
-      title: "AI-Powered Language Learning Researcher",
-      icon: BrainCircuit,
-    },
-  ];
-  const coreSkillsLeft = [
-    "Instructional Design & Development: ADDIE, Articulate 360",
-    "Intermediate Multimedia (Adobe Suite, CapCut), documentation (guides, scripts)",
-    "Learner & System Support: learner onboarding, technical troubleshooting",
-  ];
-  const coreSkillsRight = [
-    "Documentation: quick reference guides, job aids, customer service",
-    "Educational Technology & LMS: Moodle, Canvas, learning measurement",
-    "AI in Education, Vibe Coding (Next.js, Node.js, React.js)",
-  ];
-  const workExperiences = [
-    "Educational technology practitioner with experience across LMS setup, learning content production, and AI integration for language learning.",
-    "Focused on building digital learning platforms, supporting learners, and translating pedagogical needs into practical online learning systems.",
-  ];
-  const achievements = [
-    "LPDP Scholarship Awardee (2021) - Indonesia's most prestigious fully funded government scholarship.",
-    "Top 10 Selection - SYEAP PPAN (2019) - Youth Exchange Program finalist.",
-    "Published research contributions in educational technology and language learning.",
-  ];
-  const publicationLinks = [
-    {
-      label: "doi.org/10.18413/2313-8912-2024-10-2-0-1",
-      href: "https://doi.org/10.18413/2313-8912-2024-10-2-0-1",
-    },
-    {
-      label: "JTE Issue 5 October 2024",
-      href: "https://digitalcommons.taylors.edu.my/Vol_19_Issue_5_October_2024/19",
-    },
-    {
-      label: "doi.org/10.24815/eej.v15i2.36959",
-      href: "https://doi.org/10.24815/eej.v15i2.36959",
-    },
-  ];
+  const [activeTab, setActiveTab] = React.useState<"work" | "leadership">("work");
 
   return (
     <section id="about" className="relative overflow-hidden bg-[#040b18] py-24">
@@ -72,153 +114,142 @@ export function About() {
         >
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-blue-300">About</p>
           <h2 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            Educational Technology Practitioner
+            Background, Education &amp; Experience
           </h2>
           <div className="mt-6 h-1 w-24 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" />
         </motion.div>
 
         <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr]">
+          {/* Left column: Photo + Awards */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-sm"
+            className="space-y-6 mx-auto w-full max-w-sm"
           >
             <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#09111f] p-3 shadow-[0_30px_70px_rgba(0,0,0,0.35)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.2rem] border border-white/5 bg-[#0a1324]">
                 <Image
                   src="/images/profile-placeholder.svg"
-                  alt="Profile portrait"
+                  alt="Muhammad Alfata profile portrait"
                   width={640}
                   height={760}
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
+              <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm uppercase tracking-wider">
+                <Award className="w-4 h-4" /> Achievements &amp; Awards
+              </div>
+              {AWARDS.map((award) => (
+                <div key={award.title} className="border-t border-white/10 pt-3">
+                  <p className="text-sm font-semibold text-white">{award.title}</p>
+                  <p className="text-xs text-slate-400 mt-1">{award.detail}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
+          {/* Right column: Summary, Education, Work & Leadership */}
           <div className="space-y-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl"
+              transition={{ duration: 0.7 }}
+              className="text-lg leading-relaxed text-slate-300 md:text-xl"
             >
-              <p className="text-xl leading-10 text-slate-300 md:text-[1.95rem] md:leading-[1.8]">
-                Muhammad Alfata is an educational technology practitioner focusing on AI-supported
-                language learning. With experience spanning instructional design, learning
-                management systems, AI integration in education, and digital learning platform
-                development.
-              </p>
-            </motion.div>
+              Digital learning researcher and instructional designer with a Master of Education from{" "}
+              <span className="text-white font-semibold">Monash University</span>. Experience spans
+              educational research, Moodle administration, interactive learning materials, and
+              AI-supported language learning platforms.
+            </motion.p>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              {highlights.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.45, delay: index * 0.08 }}
-                    className="rounded-2xl border border-white/10 bg-[#09111f] px-6 py-5 shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
+            {/* Education */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-cyan-300 text-sm font-semibold uppercase tracking-wider">
+                <GraduationCap className="w-4 h-4" /> Education
+              </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {EDUCATION.map((edu) => (
+                  <div
+                    key={edu.institution}
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
                   >
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-400">
-                      <Icon className="h-5 w-5" />
+                    <p className="text-xs font-medium text-blue-300">{edu.period}</p>
+                    <h3 className="mt-1 text-base font-bold text-white">{edu.institution}</h3>
+                    <p className="mt-1 text-sm text-slate-300">{edu.degree}</p>
+                    <p className="mt-2 text-xs font-medium text-cyan-300/90">{edu.meta}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Experience & Leadership Toggle */}
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("work")}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all ${
+                    activeTab === "work"
+                      ? "bg-blue-600 text-white shadow-lg shadow-blue-900/30"
+                      : "border border-white/15 bg-white/[0.03] text-slate-300 hover:bg-white/[0.08]"
+                  }`}
+                >
+                  <Briefcase className="w-4 h-4" /> Work Experience
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("leadership")}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all ${
+                    activeTab === "leadership"
+                      ? "bg-violet-600 text-white shadow-lg shadow-violet-900/30"
+                      : "border border-white/15 bg-white/[0.03] text-slate-300 hover:bg-white/[0.08]"
+                  }`}
+                >
+                  <HeartHandshake className="w-4 h-4" /> Leadership &amp; Organizations
+                </button>
+              </div>
+
+              {activeTab === "work" ? (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {WORK_EXPERIENCE.map((job) => (
+                    <div
+                      key={`${job.role}-${job.org}`}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2"
+                    >
+                      <p className="text-xs text-blue-300 font-medium">{job.period}</p>
+                      <h4 className="text-base font-bold text-white">{job.role}</h4>
+                      <p className="text-xs font-medium text-slate-400">{job.org}</p>
+                      <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-300 list-disc list-inside">
+                        {job.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <p className="text-lg leading-relaxed text-slate-200">{item.title}</p>
-                  </motion.div>
-                );
-              })}
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {LEADERSHIP.map((item) => (
+                    <div
+                      key={`${item.role}-${item.org}`}
+                      className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      <p className="text-xs text-violet-300 font-medium">{item.period}</p>
+                      <p className="mt-1 text-sm font-semibold text-white">{item.role}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{item.org}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="rounded-3xl border border-white/10 bg-[#09111f] p-7 shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
-          >
-            <h3 className="border-b border-white/10 pb-3 text-lg font-bold uppercase tracking-[0.08em] text-white">
-              Core Skills & Interest
-            </h3>
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
-              <ul className="space-y-3 text-sm leading-7 text-slate-300">
-                {coreSkillsLeft.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <ul className="space-y-3 text-sm leading-7 text-slate-300">
-                {coreSkillsRight.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-violet-400" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="rounded-3xl border border-white/10 bg-[#09111f] p-7 shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
-          >
-            <h3 className="border-b border-white/10 pb-3 text-lg font-bold uppercase tracking-[0.08em] text-white">
-              Work & Experiences
-            </h3>
-            <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-300">
-              {workExperiences.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="mt-6 rounded-3xl border border-white/10 bg-[#09111f] p-7 shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
-        >
-          <h3 className="border-b border-white/10 pb-3 text-lg font-bold uppercase tracking-[0.08em] text-white">
-            Achievements & Awards
-          </h3>
-          <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-300">
-            {achievements.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-violet-400" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm">
-            {publicationLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-cyan-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-200"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
