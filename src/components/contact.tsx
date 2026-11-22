@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpenText, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, BookOpenText, Linkedin, Mail, MapPin, Send } from "lucide-react";
 
 const SOCIAL_LINKS = [
   {
@@ -46,7 +46,7 @@ export function Contact() {
           setNotes(data.notes);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -138,7 +138,7 @@ export function Contact() {
           </div>
 
           {/* Right Card: Guestbook / Quick Message */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col justify-between gap-6">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col justify-start gap-6">
             <div className="space-y-4">
               <h3 className="text-lg font-bold text-slate-900">Guestbook &amp; Notes</h3>
 
